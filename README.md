@@ -82,6 +82,14 @@ called HH VS Musician (Reverb) are read from the old folder until you next save.
 
 ## Readings and assumptions to check
 
+- **Channel 2 drive, voiced to the owner's amp.** As first built, Channel 2 stayed clean to
+  Gain 5 and only reached mild crunch at 10. The owner's amp breaks up from about Gain 3 and
+  is really distorted with long sustain at 10. Two changes bring it there: the "25K R/LOG"
+  Gain pot is read the other way round (its feedback leg follows the log law, so the gain
+  builds across the whole dial, on a two-segment log track like a real pot), and the sealed
+  V-S module, which is powered but has no drawing, gets a gain stage (×5.5) that clips
+  against its rails. Sustain at 10 went from about 1.4 s to 3.5 s (Light) and 5 s (Heavy).
+
 - **Volume channel C7** is 1,000 pF on the drawing (the Gain channel uses 0.1 µF in the same
   place). As drawn, the Volume channel came out a little thin next to the real amp, so the model uses 2,200 pF.
   Going to 4,700 pF would fill it out further.

@@ -20,6 +20,11 @@ namespace
     const double kKnee741  = 0.8;      // V
     const double kRout741  = 75.0;     // ohms, open-loop output resistance
 
+    // V-S module (AS00015/A) drive. The module is powered from the +/-16 V rails
+    // but its insides are not on the drawing. Its gain stage is voiced to the
+    // owner's amp: Channel 2 breaks up from Gain 3 and sustains heavily at 10.
+    const double kModuleGain = 5.5;
+
     const double kPickupR  = 6000.0;   // guitar pickup DC resistance
     const double kPotMin   = 10.0;     // wiper contact / end resistance
 
@@ -333,7 +338,12 @@ void MusicianAmp::applyPots (bool force)
     // VR2 Gain, 25K reverse-log, dual action: the CW leg shunts the feedback
     // (more gain clockwise), the other leg shunts the stage output to ground.
     {
-        const double rfb = R25 * audioTaper (1.0 - knobCur[kCh1Gain]);
+        // "25K R/LOG": read so that the feedback leg follows the log law, which
+        // spreads the breakup across the dial as on the owner's amp.
+        // Real log pots use a two-segment track: 10% of the resistance at mid-rotation.
+        const double k = knobCur[kCh1Gain];
+        const double track = k < 0.5 ? 0.2 * k : 0.1 + 1.8 * (k - 0.5);
+        const double rfb = R25 * (1.0 - track);
         ch1a.setR (eGainFb, potR (rfb));
         ch1b.setR (eGainOut, potR (R25 - rfb));
     }
@@ -416,6 +426,19 @@ double MusicianAmp::processCh1 (double g)
 
     // V-S module
     x = voiceHigh.process (voiceMid.process (voiceLow.process (x)));
+
+    // Module gain stage, clipping against its rails like the 741s
+    {
+        double y = x * kModuleGain;
+        const double lin = kSwing741 - kKnee741;
+        const double ay = std::fabs (y);
+        if (ay > lin)
+        {
+            const double z = lin + kKnee741 * (1.0 - std::exp (-(ay - lin) / kKnee741));
+            y = y < 0.0 ? -z : z;
+        }
+        x = y;
+    }
     if (valve)
     {
         // Asymmetric soft saturation and smoothing in place of the 741's hard edge.
