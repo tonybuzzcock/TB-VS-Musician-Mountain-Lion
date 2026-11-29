@@ -82,14 +82,21 @@ called HH VS Musician (Reverb) are read from the old folder until you next save.
 
 ## Readings and assumptions to check
 
-- **Channel 2 drive, voiced to the owner's amp.** As first built, Channel 2 stayed clean to
-  Gain 5 and only reached mild crunch at 10. The owner's amp breaks up from about Gain 3 and
-  is really distorted with long sustain at 10. Two changes bring it there: the "25K R/LOG"
-  Gain pot is read the other way round (its feedback leg follows the log law, so the gain
-  builds across the whole dial, on a two-segment log track like a real pot), and the sealed
-  V-S module, which is powered but has no drawing, gets a gain stage (×5.5) that clips
-  against its rails. Sustain at 10 went from about 1.4 s to 3.5 s (Light) and 5 s (Heavy).
-
+- **Channel 2 drive and the gain staging, voiced to the owner's amp.** The owner found their
+  favourite sound (Channel 2 Gain 10, Voice Heavy, Valve Sound on, Master 10) only with the
+  plugin's Input at +5 dB and Output at -17.6 dB, and with a big jump in drive between Gain
+  9.9 and 10 (drawn literally, all of Heavy's extra gain arrives in the last notch of the
+  25K R/LOG pot). So:
+  - Channel 2's Gain knob follows a smooth drive law (`kGainLawDb`) applied at the channel
+    input, with the circuit held at its full-Gain values: breaks up from about 3, the
+    owner's sound at 6, a little more beyond, no jump at 10.
+  - The sealed V-S module (powered, no drawing) has a x5.5 gain stage clipping against its
+    rails.
+  - The power amp reaches at Master 6 the drive it used to reach only at 10 (x6.1 before the
+    power amp), and the output is trimmed by -17.6 dB so Output 0 gives the right level.
+  The owner's sound is now at Gain 6, Master 6, Input 0, Output 0 (matched to within 0.02 dB).
+  Channel 1's level is within about 2 dB of before; the power amp now starts to break up
+  from Master 8 on Channel 1 too, as it shares the power amp.
 - **Volume channel C7** is 1,000 pF on the drawing (the Gain channel uses 0.1 µF in the same
   place). As drawn, the Volume channel came out a little thin next to the real amp, so the model uses 2,200 pF.
   Going to 4,700 pF would fill it out further.
