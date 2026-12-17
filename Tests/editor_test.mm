@@ -169,9 +169,19 @@ int main (int argc, char** argv)
     check (tbvs::channelSlot (e->getParameter (e, tbvs::kChannel)) == 0, "Channel slide switch to 1");
 
     // Speaker rocker off
-    mouse (win, panel, NSLeftMouseDown, NSMakePoint (330, 306));
-    mouse (win, panel, NSLeftMouseUp,   NSMakePoint (330, 306));
+    mouse (win, panel, NSLeftMouseDown, NSMakePoint (300, 306));
+    mouse (win, panel, NSLeftMouseUp,   NSMakePoint (300, 306));
     check (e->getParameter (e, tbvs::kSpeaker) < 0.5f, "Speaker rocker switches off");
+
+    // BOOST knob: drag up from 0
+    {
+        e->setParameter (e, tbvs::kBoost, 0.0f);
+        mouse (win, panel, NSLeftMouseDown,    NSMakePoint (385, 296));
+        mouse (win, panel, NSLeftMouseDragged, NSMakePoint (385, 266));
+        mouse (win, panel, NSLeftMouseUp,      NSMakePoint (385, 266));
+        check (e->getParameter (e, tbvs::kBoost) > 0.1f, "BOOST knob turns up");
+        e->setParameter (e, tbvs::kBoost, 0.0f);
+    }
 
     std::printf ("\nPresets\n");
     // Slot k (0-based) centre

@@ -84,7 +84,7 @@ int main (int argc, char** argv)
     std::printf ("\nIdentity\n");
     check (e->magic == kEffectMagic, "magic is 'VstP'");
     check (e->numInputs == 2 && e->numOutputs == 2, "stereo in/out");
-    check (e->numParams == 18, "18 parameters (14 panel + 4 plugin)");
+    check (e->numParams == 19, "19 parameters (14 panel + 5 plugin)");
     check ((e->flags & effFlagsCanReplacing) != 0, "processReplacing supported");
     check ((e->flags & effFlagsIsSynth) == 0, "not flagged as an instrument");
     check (e->initialDelay == hhvs::MusicianAmp::latencySamples(), "reports oversampler latency");
@@ -103,13 +103,13 @@ int main (int argc, char** argv)
     call (e, effSetBlockSize, 0, 512);
 
     std::printf ("\nParameters\n");
-    const char* expectNames[18] = { "1 Volume", "1 Bass", "1 Treble", "1 Reverb",
+    const char* expectNames[19] = { "1 Volume", "1 Bass", "1 Treble", "1 Reverb",
                                     "2 Gain", "2 Bass", "Middle", "2 Treble", "Presence", "2 Reverb",
                                     "Voice", "ValveSnd", "M Reverb", "M Volume",
-                                    "Channel", "Speaker", "Input", "Output" };
-    const char* expectDisp[18]  = { "5.0", "0", "0", "Off", "5.0", "0", "0", "0", "0", "On",
-                                    "Light", "Off", "3.0", "3.5", "2", "On", "+0.0", "+0.0" };
-    for (int i = 0; i < 18; ++i)
+                                    "Channel", "Speaker", "Input", "Output", "Boost" };
+    const char* expectDisp[19]  = { "5.0", "0", "0", "Off", "5.0", "0", "0", "0", "0", "On",
+                                    "Light", "Off", "3.0", "3.5", "2", "On", "+0.0", "+0.0", "+0.0" };
+    for (int i = 0; i < 19; ++i)
     {
         char name[64] = { 0 }, disp[64] = { 0 }, label[64] = { 0 };
         call (e, effGetParamName, i, 0, name);

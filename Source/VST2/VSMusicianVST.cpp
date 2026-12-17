@@ -227,7 +227,7 @@ private:
                 if (ptr && index >= 0 && index < kNumParams)
                 {
                     const int k = kParamKind[index];
-                    copyString ((char*) ptr, (k == kDb12 || k == kDb24) ? "dB" : "", kVstMaxParamStrLen);
+                    copyString ((char*) ptr, (k == kDb12 || k == kDb24 || k == kBoostDb) ? "dB" : "", kVstMaxParamStrLen);
                 }
                 return 0;
             case effGetParamDisplay:
@@ -326,6 +326,7 @@ private:
             }
             case kDb12:       std::snprintf (buf, sizeof (buf), "%+.1f", (v * 2.0 - 1.0) * kInputRangeDb); break;
             case kDb24:       std::snprintf (buf, sizeof (buf), "%+.1f", (v * 2.0 - 1.0) * kOutputRangeDb); break;
+            case kBoostDb:    std::snprintf (buf, sizeof (buf), "%+.1f", v * kBoostRangeDb); break;
             default:          buf[0] = 0; break;
         }
         copyString (text, buf, kVstMaxParamStrLen);
@@ -369,6 +370,7 @@ private:
                 case kSpeaker:      a.setSpeaker (on); break;
                 case kInput:        a.setInputGainDb ((v * 2.0 - 1.0) * kInputRangeDb); break;
                 case kOutput:       a.setOutputGainDb ((v * 2.0 - 1.0) * kOutputRangeDb); break;
+                case kBoost:        a.setBoostDb (v * kBoostRangeDb); break;
                 default: break;
             }
         }

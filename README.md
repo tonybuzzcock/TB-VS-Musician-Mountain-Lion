@@ -37,6 +37,7 @@ keeps the drawing's names.
 | 16 | Speaker | *plugin only*: miked 2x12, or the speaker-terminal signal for your own IR | On / Off |
 | 17 | Input | *plugin only*: input trim | ±12 dB |
 | 18 | Output | *plugin only*: output trim | ±24 dB |
+| 19 | Boost | *plugin only*: clean boost before the amp, for guitars recorded through a clean line input; a straight wire at 0, rounds off smoothly near its ceiling, inside the 4x oversampling | 0 to +24 dB |
 
 ## The panel
 
@@ -48,7 +49,7 @@ the bottom half for Off. The green readout in the bottom strip shows the control
 you last touched.
 
 **Presets:** click **SAVE**, then one of the slots **1–8**, to store every setting
-(including Channel, Speaker, Input and Output). Click a slot to recall it. Saved
+(including Channel, Speaker, Boost, Input and Output; presets saved before Boost existed load with it at 0). Click a slot to recall it. Saved
 slots are dark, the slot in use lights green. Presets are kept in
 `~/Library/Application Support/TB/TB VS Musician/Presets.txt`, shared by
 every copy of the plugin and every session. (Presets saved when the plugin was
