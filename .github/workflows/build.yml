@@ -35,7 +35,7 @@ jobs:
           path: Tests/renders/*.wav
 
   mountain-lion-vst:
-    name: TB VS Musician.vst for OS X 10.8 Mountain Lion (Intel)
+    name: TB VS Musician.vst for OS X 10.8.5 Mountain Lion (Intel)
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +45,7 @@ jobs:
 
       - name: Load the bundle in a mini VST host and test it
         run: |
-          xcrun clang++ -arch x86_64 -mmacosx-version-min=10.8 -std=c++98 -stdlib=libc++ -O2 \
+          xcrun clang++ -arch x86_64 -mmacosx-version-min=10.8.5 -std=c++98 -stdlib=libc++ -O2 \
             Tests/vst_host_test.cpp $DSP_SRC -o build/vst_host_test
           build/vst_host_test "build/$VST_NAME.vst/Contents/MacOS/TBVSMusician"
 
@@ -77,7 +77,7 @@ jobs:
 
       - name: Run the DSP test suite on the Intel runner
         run: |
-          xcrun clang++ -arch x86_64 -mmacosx-version-min=10.8 -std=c++98 -stdlib=libc++ -O2 \
+          xcrun clang++ -arch x86_64 -mmacosx-version-min=10.8.5 -std=c++98 -stdlib=libc++ -O2 \
             $DSP_SRC Tests/musician_test.cpp -o build/musician_test
           mkdir -p build/renders
           build/musician_test build/renders
@@ -95,5 +95,5 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" "build/$VST_ZIP" \
             --title "TB VS Musician $GITHUB_REF_NAME" \
-            --notes "VST 2.4 plugin, 64-bit Intel, OS X 10.8 Mountain Lion and later. Unzip and copy \"TB VS Musician.vst\" to /Library/Audio/Plug-Ins/VST." \
+            --notes "VST 2.4 plugin, 64-bit Intel, OS X 10.8.5 Mountain Lion and later. Unzip and copy \"TB VS Musician.vst\" to /Library/Audio/Plug-Ins/VST." \
           || gh release upload "$GITHUB_REF_NAME" "build/$VST_ZIP" --clobber

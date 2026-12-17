@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds TB VS Musician.vst (VST 2.4, 64-bit Intel) for Mac OS X 10.8 and later,
-# then verifies the binary really declares 10.8 as its minimum and only links
+# Builds TB VS Musician.vst (VST 2.4, 64-bit Intel) for Mac OS X 10.8.5 and later,
+# then verifies the binary really declares 10.8.5 as its minimum and only links
 # libraries that exist on 10.8. Run on macOS (GitHub's Intel runner or any Mac
 # with Xcode command line tools):
 #
@@ -14,7 +14,7 @@ NAME="TB VS Musician"
 EXE=TBVSMusician
 ZIP=TB-VS-Musician-mountain-lion-vst.zip
 BUNDLE="$OUT/$NAME.vst"
-MIN_OS=10.8
+MIN_OS=10.8.5
 
 rm -rf "$OUT"
 mkdir -p "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources"

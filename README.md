@@ -5,9 +5,9 @@ amplifier, built from its service drawing (C/AC00014, in `Docs/`) and the
 AS00014/4 output driver sheet, driving an 8 ohm 2x12 cabinet with two 1977 H/H
 12" speakers.
 
-- 64-bit Intel, **Mac OS X 10.8 and later**, made for Pro Tools 11 through Blue Cat PatchWork
+- 64-bit Intel, **Mac OS X 10.8.5 and later**, made for Pro Tools 11 through Blue Cat PatchWork
 - Built and tested on GitHub Actions; the build fails unless the binary declares
-  10.8 as its minimum and links only libraries that ship with 10.8
+  10.8.5 as its minimum and links only libraries that ship with 10.8
 
 ## Controls
 
@@ -123,7 +123,7 @@ The plugin reports 40 samples of latency so Pro Tools can compensate.
 ```
 make -C Tests run        # DSP tests + demo WAVs in Tests/renders
 make -C Tests vst-run    # loads the plugin in a mini VST host
-scripts/build_vst_mac.sh # on a Mac: builds and verifies the 10.8 bundle
+scripts/build_vst_mac.sh # on a Mac: builds and verifies the 10.8.5 bundle
 ```
 
 "VST" is a trademark of Steinberg Media Technologies GmbH. This project is an
