@@ -169,28 +169,28 @@ int main (int argc, char** argv)
     check (tbvs::channelSlot (e->getParameter (e, tbvs::kChannel)) == 0, "Channel slide switch to 1");
 
     // Speaker rocker off
-    mouse (win, panel, NSLeftMouseDown, NSMakePoint (300, 306));
-    mouse (win, panel, NSLeftMouseUp,   NSMakePoint (300, 306));
+    mouse (win, panel, NSLeftMouseDown, NSMakePoint (270, 306));
+    mouse (win, panel, NSLeftMouseUp,   NSMakePoint (270, 306));
     check (e->getParameter (e, tbvs::kSpeaker) < 0.5f, "Speaker rocker switches off");
 
     // BOOST knob: drag up from 0
     {
         e->setParameter (e, tbvs::kBoost, 0.0f);
-        mouse (win, panel, NSLeftMouseDown,    NSMakePoint (385, 296));
-        mouse (win, panel, NSLeftMouseDragged, NSMakePoint (385, 266));
-        mouse (win, panel, NSLeftMouseUp,      NSMakePoint (385, 266));
+        mouse (win, panel, NSLeftMouseDown,    NSMakePoint (365, 296));
+        mouse (win, panel, NSLeftMouseDragged, NSMakePoint (365, 266));
+        mouse (win, panel, NSLeftMouseUp,      NSMakePoint (365, 266));
         check (e->getParameter (e, tbvs::kBoost) > 0.1f, "BOOST knob turns up");
         e->setParameter (e, tbvs::kBoost, 0.0f);
     }
 
     std::printf ("\nPresets\n");
     // Slot k (0-based) centre
-    #define SLOT(k) NSMakePoint (672.0 + (k) * 27.0 + 12.0, 296.0)
+    #define SLOT(k) NSMakePoint (714.0 + (k) * 27.0 + 12.0, 296.0)
     e->setParameter (e, tbvs::kCh2Gain, 0.3f);
     e->setParameter (e, tbvs::kValveSound, 1.0f);
     pump (0.1);
-    mouse (win, panel, NSLeftMouseDown, NSMakePoint (635, 296));    // SAVE
-    mouse (win, panel, NSLeftMouseUp,   NSMakePoint (635, 296));
+    mouse (win, panel, NSLeftMouseDown, NSMakePoint (677, 296));    // SAVE
+    mouse (win, panel, NSLeftMouseUp,   NSMakePoint (677, 296));
     mouse (win, panel, NSLeftMouseDown, SLOT (2));                   // slot 3
     mouse (win, panel, NSLeftMouseUp,   SLOT (2));
     FILE* pf = std::fopen (presetFile.c_str(), "r");
@@ -229,8 +229,8 @@ int main (int argc, char** argv)
     renderPNG (panel, dir + "/panel_preset_loaded.png");
 
     // Clicking the readout while the preset is in use renames it; Esc keeps the old name
-    mouse (win, panel, NSLeftMouseDown, NSMakePoint (1038.5, 296));
-    mouse (win, panel, NSLeftMouseUp,   NSMakePoint (1038.5, 296));
+    mouse (win, panel, NSLeftMouseDown, NSMakePoint (1059.5, 296));
+    mouse (win, panel, NSLeftMouseUp,   NSMakePoint (1059.5, 296));
     field = nil;
     for (NSView* sv in [panel subviews]) if ([sv isKindOfClass: [NSTextField class]]) field = (NSTextField*) sv;
     check (field != nil && [[field stringValue] isEqualToString: @"Big slow flange"], "clicking the readout opens the name to edit");
